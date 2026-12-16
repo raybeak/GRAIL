@@ -1,0 +1,81 @@
+{
+  "dataset_id": "DEMO_R3_PRICING_V1",
+  "effective_tag": "2026-Q4",
+  "vendor": "Acme Craft Studio",
+  "contact_phone": "000-000-0000",
+  "currency": "USD",
+  "items": [
+    {
+      "r3_id": "DEMO_R3_P01",
+      "category": "Ceramic Mortar",
+      "size_spec": "24cm",
+      "diameter_cm": 24,
+      "price_amount": 240,
+      "linked_r1_id": "DEMO_R1_A01",
+      "notes": "Standard handcrafted 24cm ceramic mortar retail price"
+    },
+    {
+      "r3_id": "DEMO_R3_P02",
+      "category": "Ceramic Mortar",
+      "size_spec": "30cm",
+      "diameter_cm": 30,
+      "price_amount": 300,
+      "linked_r1_id": "DEMO_R1_A01",
+      "notes": "Large 30cm ceramic mortar retail price"
+    },
+    {
+      "r3_id": "DEMO_R3_P03",
+      "category": "Heritage Bowl Gift Edition",
+      "size_spec": "20cm",
+      "diameter_cm": 20,
+      "price_amount": 500,
+      "linked_r1_id": "DEMO_R1_A02",
+      "notes": "Collector giftware edition ceramic bowl retail price"
+    },
+    {
+      "r3_id": "DEMO_R3_P04",
+      "category": "Tabletop Coffee Ceramic Grinder",
+      "size_spec": "18cm",
+      "diameter_cm": 18,
+      "price_amount": 297,
+      "linked_r1_id": "DEMO_R1_C01",
+      "notes": "Compact cafe burr grinder retail price"
+    },
+    {
+      "r3_id": "DEMO_R3_P05",
+      "category": "Export Espresso Grinder",
+      "size_spec": "24cm",
+      "diameter_cm": 24,
+      "price_amount": 550,
+      "linked_r1_id": "DEMO_R1_C02",
+      "notes": "Lightweight modular export coffee grinder retail price"
+    },
+    {
+      "r3_id": "DEMO_R3_P06",
+      "category": "Mini Ceramic Pestle",
+      "size_spec": "Standard",
+      "diameter_cm": null,
+      "price_amount": 15,
+      "linked_r1_id": "DEMO_R1_A01",
+      "notes": "Replacement handheld ceramic pestle accessory"
+    },
+    {
+      "r3_id": "DEMO_R3_P07",
+      "category": "Small Studio Mortar",
+      "size_spec": "Mini",
+      "diameter_cm": null,
+      "price_amount": 77,
+      "linked_r1_id": "DEMO_R1_A01",
+      "notes": "Entry tabletop ceramic mortar"
+    },
+    {
+      "r3_id": "DEMO_R3_P08",
+      "category": "Medium Studio Mortar",
+      "size_spec": "19cm",
+      "diameter_cm": 19,
+      "price_amount": 95,
+      "linked_r1_id": "DEMO_R1_A01",
+      "notes": "Medium home kitchen ceramic mortar"
+    }
+  ]
+}

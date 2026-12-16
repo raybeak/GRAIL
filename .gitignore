@@ -1,0 +1,17 @@
+.env*
+!.env.example
+*.gpg
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+data/cache/*
+!data/cache/.gitkeep
+data/artifacts/*
+!data/artifacts/.gitkeep
+*.sqlite
+*.db
+*.npz
+logs/
+*.egg-info/
+doc/localProbeNotes.md

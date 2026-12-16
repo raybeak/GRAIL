@@ -1,0 +1,56 @@
+[
+  {
+    "r1_id": "DEMO_R1_A01",
+    "product_line": "LINE_A",
+    "ksic_code": "2391x",
+    "title": "Handcrafted Ceramic Mortar 24",
+    "specs_text": "Manual sculpted ceramic mortar, 24 cm bowl, non-electric heritage kitchen tool.",
+    "admin_bridge_tags": "handcraft manual heritage procurement ceramic",
+    "metadata_json": {"diameter_cm": 24, "power": "manual"}
+  },
+  {
+    "r1_id": "DEMO_R1_A02",
+    "product_line": "LINE_A",
+    "ksic_code": "2391x",
+    "title": "Artisan Heritage Bowl Gift Edition",
+    "specs_text": "Handcrafted manual ceramic giftware crafted with heritage kiln finish, non-electric.",
+    "admin_bridge_tags": "heritage giftware manual procurement",
+    "metadata_json": {"power": "manual"}
+  },
+  {
+    "r1_id": "DEMO_R1_B01",
+    "product_line": "LINE_B",
+    "ksic_code": "2925x",
+    "title": "Commercial 40cm Automatic Mill Unit",
+    "specs_text": "40cm commercial automatic food-processing lathe & mill system, stainless hopper, single/three-phase.",
+    "admin_bridge_tags": "commercial automatic smart workshop food processing equipment",
+    "metadata_json": {"diameter_cm": 40, "power": "electric"}
+  },
+  {
+    "r1_id": "DEMO_R1_B02",
+    "product_line": "LINE_B",
+    "ksic_code": "2925x",
+    "title": "Commercial 30cm Compact Mill & Kiln",
+    "specs_text": "30cm commercial automatic processing equipment with CNC turret compatibility.",
+    "admin_bridge_tags": "commercial 30cm kiln cnc smart workshop",
+    "metadata_json": {"diameter_cm": 30, "power": "electric"}
+  },
+  {
+    "r1_id": "DEMO_R1_C01",
+    "product_line": "LINE_C",
+    "ksic_code": "2851x",
+    "title": "Tabletop Electric Coffee Ceramic Grinder",
+    "specs_text": "Compact tabletop coffee burr grinder for cafes and roasteries, low-heat extraction.",
+    "admin_bridge_tags": "coffee roaster grinder espresso cafe smart store",
+    "metadata_json": {"power": "electric"}
+  },
+  {
+    "r1_id": "DEMO_R1_C02",
+    "product_line": "LINE_C",
+    "ksic_code": "2851x",
+    "title": "Lightweight Export Espresso Grinder",
+    "specs_text": "Modular coffee stone-ceramic grinder designed for lightweight overseas export and CE/EMC testing.",
+    "admin_bridge_tags": "coffee espresso export emc certification",
+    "metadata_json": {"power": "electric"}
+  }
+]

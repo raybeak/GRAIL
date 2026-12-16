@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/grail/schemas/domainRules.schema.json",
+  "title": "GRAIL Domain Rules Configuration",
+  "description": "Organization domain guardrails and routing hints.",
+  "type": "object",
+  "required": [
+    "organizationName",
+    "contactPhone",
+    "targetRegions",
+    "grantIntentHints",
+    "productLineHints"
+  ],
+  "properties": {
+    "organizationName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contactPhone": {
+      "type": "string",
+      "minLength": 1
+    },
+    "targetRegions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "grantIntentHints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "productLineHints": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "organizationLocation": {
+      "type": "string"
+    },
+    "mandatoryNotice": {
+      "type": "string"
+    },
+    "defaultAllowedUrlHosts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "nonTargetRegions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "regionTokens": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "genericR1TitleTokens": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "domainProtectAllowlist": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "stageAForbiddenPatterns": {
+      "$ref": "#/$defs/forbiddenPatterns"
+    },
+    "stageBForbiddenPatterns": {
+      "$ref": "#/$defs/forbiddenPatterns"
+    },
+    "stageCForbiddenPatterns": {
+      "$ref": "#/$defs/forbiddenPatterns"
+    },
+    "hardGateBanKeywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "startupTrackPatterns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "matureAgePatterns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "nonStartupAlternativeHints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "electricMandatoryTokens": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "explicitElectricExemptTokens": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "forbiddenPatterns": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

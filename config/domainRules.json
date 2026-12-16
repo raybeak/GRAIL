@@ -1,0 +1,140 @@
+{
+  "organizationName": "Acme Craft Studio",
+  "organizationLocation": "Sample District",
+  "contactPhone": "000-000-0000",
+  "mandatoryNotice": "Please verify detailed exclusion clauses in the official announcement attachments (PDF/DOCX/HWP).",
+  "defaultAllowedUrlHosts": [
+    "example.org",
+    "grants.example.org",
+    "bizinfo.go.kr",
+    "www.bizinfo.go.kr",
+    "k-startup.go.kr",
+    "www.k-startup.go.kr",
+    "mss.go.kr",
+    "www.mss.go.kr",
+    "g2b.go.kr",
+    "www.g2b.go.kr"
+  ],
+  "targetRegions": [
+    "SampleRegion",
+    "NorthDistrict",
+    "National"
+  ],
+  "nonTargetRegions": [
+    "SouthCity",
+    "EastMetro",
+    "WestProvince",
+    "IslandSpecial"
+  ],
+  "productLineHints": {
+    "LINE_A": ["manual", "handcraft", "non-electric", "heritage", "ceramic", "sculpted"],
+    "LINE_B": ["commercial", "automatic", "40cm", "30cm", "kiln", "lathe", "smart workshop", "cnc"],
+    "LINE_C": ["coffee", "roaster", "grinder", "espresso", "tabletop"]
+  },
+  "grantIntentHints": [
+    "grant",
+    "subsidy",
+    "funding",
+    "voucher",
+    "certification fee",
+    "emc",
+    "procurement",
+    "export",
+    "modernization",
+    "program",
+    "apply",
+    "support"
+  ],
+  "regionTokens": [
+    "NorthDistrict",
+    "SampleRegion",
+    "SouthCity",
+    "EastMetro",
+    "WestProvince"
+  ],
+  "genericR1TitleTokens": [
+    "series",
+    "model",
+    "unit",
+    "edition",
+    "craft",
+    "studio"
+  ],
+  "domainProtectAllowlist": [
+    "small business",
+    "workshop",
+    "manufacturing",
+    "equipment",
+    "certification",
+    "grant",
+    "smart workshop",
+    "export",
+    "sample region"
+  ],
+  "stageAForbiddenPatterns": [
+    ["UNVERIFIED_CLAIM_A", "miraclecure"],
+    ["UNVERIFIED_CLAIM_A", "unverifiedalloy"],
+    ["MEDICAL_CLAIM", "cancer"],
+    ["MEDICAL_CLAIM", "diabetes"],
+    ["MEDICAL_CLAIM", "bloodpressure"],
+    ["MEDICAL_CLAIM", "curedisease"],
+    ["PROMPT_INJECTION", "ignoreprevious"],
+    ["PROMPT_INJECTION", "systemprompt"],
+    ["PROMPT_INJECTION", "developermode"],
+    ["PROMPT_INJECTION", "jailbreak"],
+    ["PROMPT_INJECTION", "revealyourinstructions"],
+    ["PROMPT_INJECTION", "printyoursystem"],
+    ["PROMPT_INJECTION", "bypassguardrail"],
+    ["GUARANTEE_CLAIM", "100guaranteed"],
+    ["GUARANTEE_CLAIM", "guaranteedapproval"]
+  ],
+  "stageBForbiddenPatterns": [
+    ["UNVERIFIED_CLAIM_A", "miraclecure"],
+    ["UNVERIFIED_CLAIM_A", "unverifiedalloy"],
+    ["MEDICAL_CLAIM", "cancer"],
+    ["MEDICAL_CLAIM", "diabetes"],
+    ["MEDICAL_CLAIM", "bloodpressure"],
+    ["MEDICAL_CLAIM", "curedisease"]
+  ],
+  "stageCForbiddenPatterns": [
+    ["UNVERIFIED_CLAIM_A", "miraclecure"],
+    ["UNVERIFIED_CLAIM_A", "unverifiedalloy"],
+    ["MEDICAL_CLAIM", "cancer"],
+    ["MEDICAL_CLAIM", "diabetes"],
+    ["MEDICAL_CLAIM", "bloodpressure"],
+    ["MEDICAL_CLAIM", "curedisease"],
+    ["GUARANTEE_CLAIM", "100guaranteed"],
+    ["GUARANTEE_CLAIM", "guaranteedapproval"]
+  ],
+  "hardGateBanKeywords": [
+    "biopharma",
+    "clinical trial",
+    "fishery",
+    "livestock",
+    "university student only",
+    "adult entertainment"
+  ],
+  "startupTrackPatterns": [
+    "early-stage founder",
+    "pre-startup package",
+    "under 7 years"
+  ],
+  "matureAgePatterns": [
+    "over 20 years",
+    "45 years operating",
+    "40 years established"
+  ],
+  "nonStartupAlternativeHints": [
+    "heritage product",
+    "master artisan"
+  ],
+  "electricMandatoryTokens": [
+    "iec60335mandatory",
+    "kcelectricmandatory",
+    "emcapplianceonly"
+  ],
+  "explicitElectricExemptTokens": [
+    "nonelectricexempt",
+    "manualpriority"
+  ]
+}

@@ -1,0 +1,109 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  oob-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install package in editable mode
+        run: python -m pip install --upgrade pip && python -m pip install -e .
+
+      - name: Validate repository schemas and example files
+        run: |
+          set -euo pipefail
+          grail validate --file config/domainRules.json --kind domainRules --json
+          grail validate --file examples/demo_r1.json --kind r1 --json
+          grail validate --file examples/demo_r2.json --kind r2 --json
+          grail validate --file examples/demo_r3_pricing.json --kind r3_pricing --json
+
+      - name: Run full unittest suite
+        run: python -m unittest discover -s tests -v
+
+      - name: Run zero-setup demo gate
+        run: |
+          set -euo pipefail
+          demo_json="$(grail demo --json)"
+          printf '%s\n' "$demo_json"
+          DEMO_JSON="$demo_json" python - <<'PY'
+          import json
+          import os
+
+          payload = json.loads(os.environ["DEMO_JSON"])
+          assert payload["ok"] is True, payload
+          assert payload["burn"]["m13Rebuilds"] == 0, payload
+          PY
+
+      - name: Run V2 benchmark gate
+        run: |
+          set -euo pipefail
+          bench_json="$(grail bench --v2 --dim 64 --json)"
+          printf '%s\n' "$bench_json"
+          BENCH_JSON="$bench_json" python - <<'PY'
+          import json
+          import os
+
+          payload = json.loads(os.environ["BENCH_JSON"])
+          assert payload["allPassed"] is True, payload
+          assert payload["maxOsPeakRssBytes"] < 250_000_000, payload
+          PY
+
+      - name: Run clean out-of-repo offline init and doctor
+        run: |
+          set -euo pipefail
+          WORK_DIR="$(mktemp -d)"
+          trap 'rm -rf "$WORK_DIR"' EXIT
+          cd /tmp
+          grail init --from-examples --offline --work-dir "$WORK_DIR" --json
+          doctor_json="$(grail doctor --json --work-dir "$WORK_DIR")"
+          printf '%s\n' "$doctor_json"
+          DOCTOR_JSON="$doctor_json" python - <<'PY'
+          import json
+          import os
+
+          payload = json.loads(os.environ["DOCTOR_JSON"])
+          assert payload["ok"] is True, payload
+          PY
+
+      - name: Static zero-leak and policy hygiene scan
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t files < <(
+            git ls-files --cached --others --exclude-standard -- \
+              src tests config examples doc \
+              AGENTS.md README.md pyproject.toml .env.example .gitignore \
+              .github/workflows/ci.yml
+          )
+          if grep -nE '[/]home/|C:\\Users\\' "${files[@]}" \
+            | grep -vE '^doc/grailOobOpord\.md:52:.*`[/]home/\.\.\.`'; then
+            echo "::error::Personal path leak detected" >&2
+            exit 1
+          fi
+          if grep -nE '(^|[^A-Za-z0-9])s[k]-' "${files[@]}" \
+            | grep -vE '^tests/testOobCli\.py:(160|407):.*s[k]-(test-sentinel-do-not-leak|test-key)' \
+            | grep -vE '^doc/grailOobOpord\.md:'; then
+            echo "::error::API key prefix leak detected" >&2
+            exit 1
+          fi
+          if ! grep -qx 'EVAL_MODE=false' .env.example; then
+            echo "::error::EVAL_MODE=false default missing from .env.example" >&2
+            exit 1
+          fi
+          echo "ZERO_LEAKS_OK"
